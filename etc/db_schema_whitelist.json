@@ -1,0 +1,12 @@
+{
+    "hryvinskyi_mega_menu_llm_month": {
+        "column": {
+            "month": true,
+            "spent_nano": true,
+            "unpriced": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

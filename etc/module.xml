@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Hryvinskyi_MegaMenuLlm">
+        <sequence>
+            <module name="Magento_Config"/>
+            <module name="Hryvinskyi_AdminSetupWizard"/>
+            <module name="Hryvinskyi_Clock"/>
+            <module name="Hryvinskyi_Llm"/>
+            <module name="Hryvinskyi_MegaMenuAdminUi"/>
+            <module name="Hryvinskyi_MegaMenuApi"/>
+        </sequence>
+    </module>
+</config>

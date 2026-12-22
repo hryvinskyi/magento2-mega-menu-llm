@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- What the Suggestions page links: every call to a model, and the set-up of AI Models -->
+    <type name="Hryvinskyi\MegaMenuAdminUi\Model\Suggestions\ModelPages">
+        <arguments>
+            <argument name="screens" xsi:type="array">
+                <item name="calls" xsi:type="array">
+                    <item name="route" xsi:type="string">hryvinskyi_llm/usage/index</item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_Llm::usage</item>
+                </item>
+                <item name="setUp" xsi:type="array">
+                    <item name="route" xsi:type="string">hryvinskyi_setup_wizard/wizard/index</item>
+                    <item name="resource" xsi:type="string">Hryvinskyi_Llm::setup</item>
+                    <item name="params" xsi:type="array">
+                        <item name="id" xsi:type="string">ai_models</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

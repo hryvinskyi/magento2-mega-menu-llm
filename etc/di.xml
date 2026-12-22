@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="HryvinskyiMegaMenuLlmSuggestions" type="Hryvinskyi\Llm\Model\Feature\Feature">
+        <arguments>
+            <argument name="key" xsi:type="string">mega_menu_suggestions</argument>
+            <argument name="label" xsi:type="string">Menu suggestions</argument>
+            <argument name="ability" xsi:type="string">writing</argument>
+            <argument name="moduleName" xsi:type="string">Hryvinskyi_MegaMenuLlm</argument>
+            <argument name="disclosure" xsi:type="string">Sent to the provider: category names, product counts, the titles in the menu, search terms, click counts, and the language asked for. Not sent: anything about a customer or an order.</argument>
+            <argument name="defaultDailyLimit" xsi:type="number">20</argument>
+            <argument name="moduleLabel" xsi:type="string">Mega Menu</argument>
+            <argument name="icon" xsi:type="string">auto_awesome</argument>
+            <argument name="description" xsi:type="string">Draft shorter titles, translations, category groups and starter menus.</argument>
+            <argument name="places" xsi:type="array">
+                <item name="menus" xsi:type="string">Menus</item>
+                <item name="suggestions" xsi:type="string">Suggestions</item>
+            </argument>
+            <argument name="trigger" xsi:type="string">background</argument>
+            <argument name="typicalInputTokens" xsi:type="number">1200</argument>
+            <argument name="typicalOutputTokens" xsi:type="number">320</argument>
+            <argument name="resultNote" xsi:type="string">A person reviews each suggestion before adding it to a draft.</argument>
+            <argument name="sample" xsi:type="object">Hryvinskyi\MegaMenuLlm\Model\Sample</argument>
+        </arguments>
+    </virtualType>
+    <type name="Hryvinskyi\Llm\Model\Feature\FeatureRegistry">
+        <arguments>
+            <argument name="features" xsi:type="array">
+                <item name="mega_menu_suggestions" xsi:type="object">HryvinskyiMegaMenuLlmSuggestions</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- The menu's own budget: every call to a model is heard of, and the menu's are added up by month -->
+    <preference for="Hryvinskyi\MegaMenuLlm\Model\Budget\MonthLedgerInterface"
+                type="Hryvinskyi\MegaMenuLlm\Model\Budget\MonthLedger"/>
+    <type name="Hryvinskyi\Llm\Model\Journal\CallListeners">
+        <arguments>
+            <argument name="listeners" xsi:type="array">
+                <item name="mega_menu_budget" xsi:type="object">Hryvinskyi\MegaMenuLlm\Model\Budget\OwnCalls</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\MegaMenuApi\Api\Suggestion\ProviderPoolInterface">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="llm" xsi:type="object">Hryvinskyi\MegaMenuLlm\Model\Provider</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

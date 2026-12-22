@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="hryvinskyi_mega_menu_llm_month" resource="default" engine="innodb"
+           comment="What the mega menu's calls to a model cost, by UTC month">
+        <column xsi:type="varchar" name="month" nullable="false" length="7" comment="UTC month, YYYY-MM"/>
+        <column xsi:type="bigint" name="spent_nano" unsigned="true" nullable="false" identity="false" default="0"
+                comment="Cost of the calls with a known price, billionths of a US dollar"/>
+        <column xsi:type="int" name="unpriced" unsigned="true" nullable="false" identity="false" default="0"
+                comment="Calls without a known price"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="month"/>
+        </constraint>
+    </table>
+</schema>

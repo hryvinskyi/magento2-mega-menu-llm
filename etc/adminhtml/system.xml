@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <!-- The notes of the menu's own settings, naming the module that drafts and where it is set up -->
+        <section id="hryvinskyi_mega_menu">
+            <group id="suggestions" translate="label comment">
+                <comment>What the shop’s own numbers show needs no model. Wording, translations and regroupings are drafted by the AI Models module. Nothing reaches a menu until a person accepts it.</comment>
+                <field id="status" translate="label comment">
+                    <comment>Read-only. The model, its key and the budget of the whole shop are set in AI Models.</comment>
+                </field>
+                <field id="monthly_budget" translate="label comment" type="text" sortOrder="35" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Monthly Budget</label>
+                    <comment>In US dollars, such as 2 or 12.50. What Mega Menu may spend on suggestions in a calendar month (UTC). Leave it empty to let only the budget set in AI Models limit it.</comment>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <backend_model>Hryvinskyi\MegaMenuLlm\Model\Config\Backend\MonthlyBudget</backend_model>
+                    <depends><field id="*/*/ai">1</field></depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
