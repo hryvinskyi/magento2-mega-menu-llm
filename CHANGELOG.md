@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Dictionaries for 23 more locales, machine-translated.
+
 ## 1.0.0
 
 - Added optional AI Models support for starter menus, shorter titles, translations and panel regrouping with human review.
